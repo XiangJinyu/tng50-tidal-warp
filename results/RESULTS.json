@@ -1,0 +1,315 @@
+{
+  "config": {
+    "simulation": "TNG50-1",
+    "snapshot": 99,
+    "n_galaxies": 489,
+    "n_warped": 281,
+    "warp_fraction": 0.5746,
+    "random_seed": 42
+  },
+  "warp_incidence": {
+    "overall_fraction": 0.5746,
+    "by_mass": [
+      {
+        "mass_center": 10.15,
+        "fraction": 0.532319391634981,
+        "error": 0.030766844094411567,
+        "n_galaxies": 263
+      },
+      {
+        "mass_center": 10.450000000000001,
+        "fraction": 0.6048387096774194,
+        "error": 0.04390319675269946,
+        "n_galaxies": 124
+      },
+      {
+        "mass_center": 10.750000000000002,
+        "fraction": 0.6716417910447762,
+        "error": 0.057372713828473386,
+        "n_galaxies": 67
+      },
+      {
+        "mass_center": 11.050000000000002,
+        "fraction": 0.625,
+        "error": 0.09882117688026186,
+        "n_galaxies": 24
+      },
+      {
+        "mass_center": 11.350000000000003,
+        "fraction": 0.5714285714285714,
+        "error": 0.1870439059165649,
+        "n_galaxies": 7
+      }
+    ],
+    "by_tidal": [
+      {
+        "Q_center": -7.66886422410964,
+        "fraction": 0.47540983606557374,
+        "error": 0.03197048612300575,
+        "n_galaxies": 244
+      },
+      {
+        "Q_center": -4.775218221568053,
+        "fraction": 0.6475409836065574,
+        "error": 0.04325218256185476,
+        "n_galaxies": 122
+      },
+      {
+        "Q_center": -3.3328022307361214,
+        "fraction": 0.7049180327868853,
+        "error": 0.04129150667229845,
+        "n_galaxies": 122
+      }
+    ],
+    "type_distribution": {
+      "S": 332,
+      "U": 36,
+      "complex": 34,
+      "flat": 87
+    }
+  },
+  "correlations": {
+    "Q_tidal vs Warp amplitude": {
+      "spearman_r": 0.3094359218425308,
+      "p_value": 2.603448496617205e-12,
+      "n_valid": 489,
+      "significant": "True"
+    },
+    "Combined tidal vs Warp amplitude": {
+      "spearman_r": 0.39879869829937986,
+      "p_value": 4.31884319332247e-20,
+      "n_valid": 489,
+      "significant": "True"
+    },
+    "Disk-halo angle vs Warp amplitude": {
+      "spearman_r": 0.046976849675805156,
+      "p_value": 0.2998621241696725,
+      "n_valid": 489,
+      "significant": "False"
+    },
+    "Halo asphericity vs Warp amplitude": {
+      "spearman_r": 0.10745453164671283,
+      "p_value": 0.017454859137075545,
+      "n_valid": 489,
+      "significant": "False"
+    },
+    "Time since pericenter vs Warp amplitude": {
+      "spearman_r": -0.3075306743399924,
+      "p_value": 1.8568758007845523e-05,
+      "n_valid": 187,
+      "significant": "True"
+    },
+    "N_satellites vs Warp amplitude": {
+      "spearman_r": 0.27953475022067786,
+      "p_value": 3.144573569038827e-10,
+      "n_valid": 489,
+      "significant": "True"
+    },
+    "Stellar mass vs Warp amplitude": {
+      "spearman_r": 0.23836829109598187,
+      "p_value": 9.569334972287252e-08,
+      "n_valid": 489,
+      "significant": "True"
+    },
+    "Gas fraction vs Warp amplitude": {
+      "spearman_r": -0.05219096273942954,
+      "p_value": 0.24934233277470322,
+      "n_valid": 489,
+      "significant": "False"
+    },
+    "D/T ratio vs Warp amplitude": {
+      "spearman_r": -0.049412570016440664,
+      "p_value": 0.27547225993890645,
+      "n_valid": 489,
+      "significant": "False"
+    },
+    "Q_tidal vs A1 | M_star": {
+      "partial_spearman_r": 0.22807769592801422,
+      "p_value": 3.432642739970981e-07
+    },
+    "Q_tidal vs A1 | M_star, halo_shape": {
+      "partial_spearman_r": 0.24012893903412724,
+      "p_value": 7.64508867940308e-08
+    },
+    "disk_halo_angle vs A1 | Q_tidal": {
+      "partial_spearman_r": 0.07224731992766936,
+      "p_value": 0.11057213304517718
+    }
+  },
+  "feature_importance": {
+    "rf_r2_cv": 0.1307,
+    "rf_r2_std": 0.0886,
+    "gb_r2_cv": -0.3875,
+    "mdi": {
+      "R_half": 0.2988326523590186,
+      "log_tidal_combined": 0.15380764165078928,
+      "log_t_last_peri": 0.11944614703907398,
+      "disk_halo_angle": 0.10764522813776412,
+      "log_Q_tidal": 0.07554712669733585,
+      "log_M_star": 0.04005839616014418,
+      "DT_ratio": 0.03774480191800818,
+      "theta_max": 0.033793940658172004,
+      "f_gas": 0.030838062936698357,
+      "halo_b_over_a": 0.030117030269023765,
+      "halo_asphericity": 0.022259201462723838,
+      "halo_c_over_a": 0.02148986812671572,
+      "log_M_halo": 0.017766956704906876,
+      "n_satellites": 0.010652945879625324
+    },
+    "permutation": {
+      "R_half": {
+        "mean": 0.5009728605819193,
+        "std": 0.04631979401319582
+      },
+      "log_tidal_combined": {
+        "mean": 0.1736473929672987,
+        "std": 0.017400632531763393
+      },
+      "disk_halo_angle": {
+        "mean": 0.13201467601051042,
+        "std": 0.008561939513186428
+      },
+      "log_t_last_peri": {
+        "mean": 0.09789517590262461,
+        "std": 0.01310736169169766
+      },
+      "log_Q_tidal": {
+        "mean": 0.06175112301588857,
+        "std": 0.008318000417512081
+      },
+      "DT_ratio": {
+        "mean": 0.032166030271696476,
+        "std": 0.0030486838817215325
+      },
+      "log_M_star": {
+        "mean": 0.03059680655108311,
+        "std": 0.0027224345707626807
+      },
+      "halo_b_over_a": {
+        "mean": 0.027339262805426978,
+        "std": 0.0031002241448126007
+      },
+      "theta_max": {
+        "mean": 0.026161473677669356,
+        "std": 0.0036362026353597256
+      },
+      "f_gas": {
+        "mean": 0.02572884290897971,
+        "std": 0.0059724127885803675
+      },
+      "halo_asphericity": {
+        "mean": 0.014868047326255296,
+        "std": 0.002072877269016793
+      },
+      "halo_c_over_a": {
+        "mean": 0.01358784312507344,
+        "std": 0.0013573196500652593
+      },
+      "log_M_halo": {
+        "mean": 0.011435981045908594,
+        "std": 0.0009589889194872838
+      },
+      "n_satellites": {
+        "mean": 0.008118745522922433,
+        "std": 0.0013827636580539368
+      }
+    }
+  },
+  "warped_vs_nonwarped": {
+    "log M_*": {
+      "warped_median": 10.31029390470474,
+      "warped_std": 0.3164430057210144,
+      "nonwarped_median": 10.246528954605875,
+      "nonwarped_std": 0.3143806827475356,
+      "ks_statistic": 0.12878113879003558,
+      "ks_p_value": 0.033849398915071334,
+      "mw_p_value": 0.012943479154135422
+    },
+    "log M_halo": {
+      "warped_median": 11.411410600782528,
+      "warped_std": 0.49971906278691763,
+      "nonwarped_median": 11.314737049047615,
+      "nonwarped_std": 0.4944867129610236,
+      "ks_statistic": 0.119781686285245,
+      "ks_p_value": 0.05836594476958013,
+      "mw_p_value": 0.016929965718431996
+    },
+    "D/T": {
+      "warped_median": 0.5656670847796907,
+      "warped_std": 0.11810424445325911,
+      "nonwarped_median": 0.5605152580677504,
+      "nonwarped_std": 0.11999904536860061,
+      "ks_statistic": 0.04790583082398029,
+      "ks_p_value": 0.9302004431006267,
+      "mw_p_value": 0.9352538313556354
+    },
+    "f_gas": {
+      "warped_median": 0.4687203868428796,
+      "warped_std": 0.17983239960365524,
+      "nonwarped_median": 0.44996774039104825,
+      "nonwarped_std": 0.17576977216964643,
+      "ks_statistic": 0.05285039693402683,
+      "ks_p_value": 0.8686151044857798,
+      "mw_p_value": 0.8063930376771822
+    },
+    "log Q_tidal": {
+      "warped_median": -4.928126412525669,
+      "warped_std": 2.5585691525142793,
+      "nonwarped_median": -10.0,
+      "nonwarped_std": 2.756417171787099,
+      "ks_statistic": 0.23915275116342732,
+      "ks_p_value": 1.6880314347559838e-06,
+      "mw_p_value": 1.3124724636692861e-07
+    },
+    "disk-halo angle": {
+      "warped_median": 15.112776966186601,
+      "warped_std": 9.196479321691767,
+      "nonwarped_median": 15.008530450689616,
+      "nonwarped_std": 8.456201268520488,
+      "ks_statistic": 0.04900082124281412,
+      "ks_p_value": 0.9182425443901228,
+      "mw_p_value": 0.4798577046174656
+    },
+    "halo asphericity": {
+      "warped_median": 0.29590773493442046,
+      "warped_std": 0.09598975341594837,
+      "nonwarped_median": 0.2858886213824306,
+      "nonwarped_std": 0.09643446638424871,
+      "ks_statistic": 0.10147481522036682,
+      "ks_p_value": 0.15636167274315813,
+      "mw_p_value": 0.06473559187003255
+    },
+    "N_sat": {
+      "warped_median": 1.0,
+      "warped_std": 8.606802582603668,
+      "nonwarped_median": 0.0,
+      "nonwarped_std": 7.673786296012152,
+      "ks_statistic": 0.23915275116342732,
+      "ks_p_value": 1.6880314347559838e-06,
+      "mw_p_value": 3.6149259517056176e-05
+    },
+    "log t_peri": {
+      "warped_median": 0.12234175183449184,
+      "warped_std": 0.5521642482034055,
+      "nonwarped_median": 0.47728992245541246,
+      "nonwarped_std": 0.3211025282258305,
+      "ks_statistic": 0.42299540798304486,
+      "ks_p_value": 2.036617624024798e-05,
+      "mw_p_value": 9.242930682440492e-07
+    }
+  },
+  "stellar_vs_gas": {
+    "median_stellar_A1": 0.6121048225403359,
+    "median_gas_A1": 0.7482787816231414,
+    "median_ratio": 1.2311998320467448,
+    "gas_larger_fraction": 0.7055214723926381,
+    "correlation_r": 0.8984373171978237,
+    "correlation_p": 3.415952438567991e-176
+  },
+  "metrics": {
+    "primary_correlation_r": 0.3988,
+    "primary_correlation_p": 4.31884319332247e-20,
+    "top_feature": "R_half",
+    "rf_r2": 0.1307
+  }
+}
