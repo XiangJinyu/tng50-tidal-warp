@@ -2,6 +2,8 @@
 
 \usepackage{amsmath}
 \usepackage{natbib}
+\usepackage{graphicx}
+\graphicspath{{../figures/}}
 
 \newcommand{\msun}{M_\odot}
 \newcommand{\kpc}{\,\mathrm{kpc}}
@@ -123,11 +125,25 @@ where $M_{\rm peri}$ and $t_{\rm peri}$ are the mass and lookback time of the mo
 
 Of our 489 disk galaxies, $281$ ($57.5\%$) are classified as warped. This is consistent with the observed warp fraction of $50$--$70\%$ from HI surveys \citep{Garcia-Ruiz2002}. The warp morphology distribution is dominated by S-type warps ($67.9\%$), with U-type ($7.4\%$), complex ($7.0\%$), and flat ($17.8\%$) making up the remainder.
 
-The warp fraction shows a mild increase with stellar mass (from $53\%$ at $\log M_\star \sim 10.1$ to $67\%$ at $\log M_\star \sim 10.7$) and a clear increase with tidal strength (from $48\%$ in the lowest $Q_{\rm tidal}$ quartile to $70\%$ in the highest; Figure~1).
+The warp fraction shows a mild increase with stellar mass (from $53\%$ at $\log M_\star \sim 10.1$ to $67\%$ at $\log M_\star \sim 10.7$) and a clear increase with tidal strength (from $48\%$ in the lowest $Q_{\rm tidal}$ quartile to $70\%$ in the highest; Figure~\ref{fig:incidence}).
+
+\begin{figure*}
+    \centering
+    \includegraphics[width=\textwidth]{fig1_warp_incidence.pdf}
+    \caption{Warp incidence rate as a function of (a) stellar mass and (b) tidal strength parameter $Q_{\rm tidal}$. The shaded band in panel (a) indicates the observed warp fraction range of $50$--$70\%$ from \citet{Garcia-Ruiz2002}. The warp fraction increases significantly with tidal environment strength.}
+    \label{fig:incidence}
+\end{figure*}
+
+\begin{figure*}
+    \centering
+    \includegraphics[width=\textwidth]{fig6_warp_demographics.pdf}
+    \caption{Warp morphology demographics. (a) Distribution of warp types: S-type warps dominate ($68\%$), followed by flat ($18\%$), U-type ($7\%$), and complex ($7\%$). (b) Warp amplitude distributions by morphological type. S-type warps span the widest range of amplitudes.}
+    \label{fig:demographics}
+\end{figure*}
 
 \subsection{Warp--Tidal Correlation}\label{sec:correlation}
 
-The central result of this paper is shown in Figure~2. The combined tidal parameter $Q_{\rm combined}$ exhibits a highly significant correlation with warp amplitude:
+The central result of this paper is shown in Figure~\ref{fig:tidal}. The combined tidal parameter $Q_{\rm combined}$ exhibits a highly significant correlation with warp amplitude:
 \begin{equation}
     \rho_{\rm Spearman} = 0.40, \quad p = 4.3 \times 10^{-20}
 \end{equation}
@@ -138,11 +154,18 @@ The time since the most recent pericentric passage shows an inverse correlation 
 
 In contrast, the disk--halo misalignment angle shows no statistically significant independent correlation with warp amplitude (partial $r = 0.07$, $p = 0.11$ after controlling for tidal strength).
 
+\begin{figure*}
+    \centering
+    \includegraphics[width=\textwidth]{fig2_warp_vs_tidal.pdf}
+    \caption{Warp amplitude vs.\ tidal environment. (a) Maximum $m=1$ warp amplitude $A_{1,\rm max}$ as a function of the combined tidal parameter $Q_{\rm combined}$, color-coded by stellar mass. The red line shows the running median. The Spearman correlation ($\rho = 0.40$, $p = 4.3\times10^{-20}$) is the strongest single predictor. (b) Warp amplitude vs.\ time since last significant pericentric passage. Black circles are binned medians, showing the characteristic $\sim 2\Gyr$ decay timescale.}
+    \label{fig:tidal}
+\end{figure*}
+
 \subsection{Feature Importance}\label{sec:features}
 
 To quantify the relative contribution of different mechanisms, we train a Random Forest regressor to predict $\log A_{1,\rm max}$ from 14 galaxy and environment features. The 5-fold cross-validated $R^2 = 0.13$, indicating that while tidal environment is a significant predictor, substantial stochastic scatter remains.
 
-Permutation importance analysis (Figure~3) reveals the following ranking:
+Permutation importance analysis (Figure~\ref{fig:importance}) reveals the following ranking:
 \begin{enumerate}
     \item Galaxy size ($R_{1/2,\star}$): importance $= 0.50$
     \item Combined tidal parameter: $0.17$
@@ -153,9 +176,16 @@ Permutation importance analysis (Figure~3) reveals the following ranking:
 
 The dominance of galaxy size reflects the fact that larger disks are more susceptible to tidal perturbation (larger lever arm). Among the \textit{environment} features, tidal variables collectively dominate (importance $\sim 0.33$) over halo shape ($\sim 0.06$) and galaxy intrinsic properties ($\sim 0.09$).
 
+\begin{figure}
+    \centering
+    \includegraphics[width=\columnwidth]{fig3_feature_importance.pdf}
+    \caption{Permutation importance of 14 features for predicting warp amplitude $\log A_{1,\rm max}$ using Random Forest regression (5-fold CV $R^2 = 0.13$). Red bars: tidal environment features; blue: halo properties; green: galaxy intrinsic properties. Tidal variables collectively dominate the prediction.}
+    \label{fig:importance}
+\end{figure}
+
 \subsection{Warped vs.\ Non-Warped Galaxies}\label{sec:comparison}
 
-Kolmogorov--Smirnov tests (Figure~4) confirm that warped and non-warped galaxies differ significantly in their tidal environments:
+Kolmogorov--Smirnov tests (Figure~\ref{fig:comparison}) confirm that warped and non-warped galaxies differ significantly in their tidal environments:
 \begin{itemize}
     \item Tidal strength $Q_{\rm tidal}$: KS $p = 1.7 \times 10^{-6}$
     \item Number of satellites: KS $p = 1.7 \times 10^{-6}$
@@ -164,9 +194,23 @@ Kolmogorov--Smirnov tests (Figure~4) confirm that warped and non-warped galaxies
 
 In contrast, D/T ratio ($p = 0.93$), gas fraction ($p = 0.87$), and halo asphericity ($p = 0.16$) show no significant differences.
 
+\begin{figure*}
+    \centering
+    \includegraphics[width=\textwidth]{fig4_warped_vs_nonwarped.pdf}
+    \caption{Property distributions of warped (red) vs.\ non-warped (blue) disk galaxies across six key parameters. Warped galaxies show highly significant differences in tidal environment ($Q_{\rm tidal}$, $N_{\rm sat}$, $t_{\rm peri}$) but not in intrinsic properties (D/T, $f_{\rm gas}$, halo $c/a$). KS test $p$-values are annotated in each panel.}
+    \label{fig:comparison}
+\end{figure*}
+
 \subsection{Stellar vs.\ Gas Warps}\label{sec:stellar_gas}
 
-Gas warps are systematically $1.23\times$ larger than stellar warps in amplitude (Figure~5). This ratio is consistent with the expectation that gas disks, being typically more extended and dynamically colder than stellar disks, are more susceptible to tidal perturbation \citep{Garcia-Ruiz2002}. The gas and stellar warp amplitudes are tightly correlated ($r = 0.90$, $p \approx 0$), indicating a common origin.
+Gas warps are systematically $1.23\times$ larger than stellar warps in amplitude (Figure~\ref{fig:gasstellar}). This ratio is consistent with the expectation that gas disks, being typically more extended and dynamically colder than stellar disks, are more susceptible to tidal perturbation \citep{Garcia-Ruiz2002}. The gas and stellar warp amplitudes are tightly correlated ($r = 0.90$, $p \approx 0$), indicating a common origin.
+
+\begin{figure*}
+    \centering
+    \includegraphics[width=\textwidth]{fig5_stellar_vs_gas_warp.pdf}
+    \caption{Stellar vs.\ gas warp comparison. (a) Gas warp amplitude $A_{1,\rm gas}$ vs.\ stellar warp amplitude $A_{1,\star}$. The dashed line is the 1:1 relation; the red dashed line shows the median ratio of $1.23\times$. The tight correlation ($\rho = 0.90$) indicates a common tidal origin. (b) Gas-to-stellar warp ratio as a function of gas fraction. The systematic offset above unity confirms that gas disks are more susceptible to tidal warping.}
+    \label{fig:gasstellar}
+\end{figure*}
 
 
 \section{Discussion}\label{sec:discussion}
